@@ -14,9 +14,9 @@ struct GuestTitleView: View {
     var body: some View {
         HStack{
             Text(guestImage)
-                .font(.largeTitle)
-            Text(guestName)
                 .font(.title)
+            Text(guestName)
+                .font(.title2)
         }
     }
 }
