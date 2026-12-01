@@ -16,7 +16,7 @@
       ],
       "color" : {
         "platform" : "ios",
-        "reference" : "secondaryLabelColor"
+        "reference" : "tertiarySystemFillColor"
       },
       "idiom" : "universal"
     }
