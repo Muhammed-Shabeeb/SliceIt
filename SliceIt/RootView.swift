@@ -18,8 +18,12 @@ struct RootView: View{
                     switch route{
                     case .partyplaner:
                         PartyPlannerView(appCoordinator: appCoordinator)
-                    case .result:
-                        ResultView(appCoordinator: appCoordinator)
+                    case .result(let input):
+                        ResultView(appCoordinator: appCoordinator, input: input)
+                        
+                        //                    case .result:
+//                        ResultView(appCoordinator: appCoordinator, input: <#PartyPlanInput#> )
+                   
                     }
                 }
         }

@@ -1,3 +1,12 @@
+//
+//  AppetiteLevel.swift
+//  SliceIt
+//
+//  Created by Macbook Pro on 03/12/26.
+//
+
+import Foundation
+
 enum AppetiteLevel: String, CaseIterable, Identifiable, Hashable{
     var id: UUID {
         UUID()

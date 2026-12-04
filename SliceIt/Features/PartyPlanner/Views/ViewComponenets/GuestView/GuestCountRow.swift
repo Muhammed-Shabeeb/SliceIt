@@ -7,7 +7,10 @@
 import SwiftUI
 
 struct GuestCountRow: View {
-   @State var count: Int
+    
+//    @Binding var kids: Int
+//    @Binding var aduts: Int
+    @Binding var count: Int
     var guestImage: String = "🎈"
     var guestName: String = "Kids"
     
@@ -56,5 +59,5 @@ struct GuestCountRow: View {
 
 
 #Preview {
-    GuestCountRow(count: 2)
+    GuestCountRow(count: .constant(2))
 }

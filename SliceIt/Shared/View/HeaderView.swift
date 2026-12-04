@@ -12,9 +12,13 @@ struct HeaderView:View {
     var body: some View {
         HStack{
             Text(title)
+                .fixedSize(horizontal: true, vertical: true)
+                .lineLimit(2)
                 .foregroundStyle(.white)
                 .font(.largeTitle)
                 .bold()
+                
+                
             
             Spacer()
             

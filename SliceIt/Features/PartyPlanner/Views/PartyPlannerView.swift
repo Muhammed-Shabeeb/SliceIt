@@ -9,25 +9,55 @@ import SwiftUI
 
 struct PartyPlannerView: View {
     @ObservedObject var appCoordinator: AppCoordinator
+    @State var input = PartyPlanInput(kids: 2, adults: 2, appetiteLevel: .average, addExtraSlices: false)
+    
     var body: some View {
         VStack{
-            HeaderView(title: "Pizza Party \nPlanner")
-
+            //Header View
+            HeaderView(title: "Pizza Party Planner")
+            
             Spacer()
             
-            Button {
-                appCoordinator.path.append(AppRoute.result)
-            } label: {
-                Text("See My Pizza Plan")
+            VStack{
+                SectionHeaderView(sectionHeaderName: "Who's Coming?")
+                
+                //Guest count View
+                //kids
+                GuestCountRow(count: $input.kids)
+                
+                Divider()
+                
+                //adults
+                GuestCountRow(count: $input.adults ,guestImage: "🙍", guestName: "Adults")
+                Divider()
+                
+                //Appetite Level view
+                AppetiteView(appetiteLevel: $input.appetiteLevel)
+                Divider()
+                
+                //Extra Detail View
+                ExtraDetailsView(addExtraSlices: $input.addExtraSlices)
+                
             }.padding()
-                .foregroundStyle(.white)
-                .background(Capsule()
-                    .fill(.blue))
+                .modifier(CardModifier())
+            
+            Spacer()
+            
+            //See My Pizza plan Button View
+            PizzaPlanButtonView{
+                appCoordinator.openResultView(input: input)
+            }
+            
+                
             
         }.padding()
-        .background(.orange)
+            .background(AppTheme.backgroungGradient)
     }
+    
+    
 }
+
+
 
 #Preview {
     PartyPlannerView(appCoordinator: AppCoordinator())

@@ -13,23 +13,12 @@ struct HomeView: View {
     var body: some View {
         VStack {
             HeaderView(title: "Pizza Party \nPlanner")
-            Spacer()
             
-            Button {
-                appCoordinator.path.append(AppRoute.partyplaner)
-            } label: {
-                Image(systemName: "plus")
-                Text("Add New Plan")
+            //Empty card Details
+            EmptyCardView(appCoordinator: appCoordinator)
             
-            }.padding()
-                .foregroundStyle(.white)
-                .background(Capsule()
-                    .fill(.blue))
-
-        
         }.padding()
-        .background(.orange)
-        
+            .background(AppTheme.backgroungGradient)
         
     }
 }
